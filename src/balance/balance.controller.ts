@@ -22,6 +22,37 @@ import { BalanceQueryDto } from './dto/balance-query.dto';
 export class BalanceController {
   constructor(private readonly balanceService: BalanceService) {}
 
+  @Get()
+  @ApiOperation({ summary: 'Get all local balances' })
+  @ApiOkResponse({
+    description: 'All balances returned successfully.',
+    schema: {
+      example: {
+        data: [
+          {
+            employeeId: 'E1',
+            locationId: 'L1',
+            balanceDays: 8,
+            updatedAt: '2026-04-28T19:00:00.000Z',
+          },
+          {
+            employeeId: 'E2',
+            locationId: 'L1',
+            balanceDays: 5,
+            updatedAt: '2026-04-28T19:05:00.000Z',
+          },
+        ],
+      },
+    },
+  })
+  async getAllBalances() {
+    const balances = await this.balanceService.getAllBalances();
+
+    return {
+      data: balances,
+    };
+  }
+
   @Get(':employeeId/:locationId')
   @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
   @ApiOperation({ summary: 'Get the local balance for an employee and location' })
